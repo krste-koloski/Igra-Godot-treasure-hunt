@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dx7qk771rqtqj"]
+
+[ext_resource type="Texture2D" uid="uid://cg2yvy4rdrf68" path="res://rock.jpg" id="1_kmtr4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_va6lq"]
+radius = 0.502819
+
+[sub_resource type="SphereMesh" id="SphereMesh_u6pht"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hesc"]
+albedo_texture = ExtResource("1_kmtr4")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("SphereShape3D_va6lq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0134026, -0.037222, -0.0275126)
+mesh = SubResource("SphereMesh_u6pht")
+skeleton = NodePath("../CollisionShape3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_5hesc")

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c37o6k1kcce8j"]
+
+[ext_resource type="Script" path="res://TreasureSpawner.gd" id="1_ejbps"]
+[ext_resource type="PackedScene" uid="uid://cgo2y1gnv2c5d" path="res://proba treasure.tscn" id="2_thl17"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1fto"]
+radius = 1.34417
+height = 4.55599
+
+[node name="Node3D" type="Area3D"]
+script = ExtResource("1_ejbps")
+treasure_scene = ExtResource("2_thl17")
+spawn_area_min = Vector3(-10, 0, -10)
+spawn_area_max = Vector3(10, 0, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0180168, -2.38419e-07, -0.0187538)
+shape = SubResource("CapsuleShape3D_n1fto")

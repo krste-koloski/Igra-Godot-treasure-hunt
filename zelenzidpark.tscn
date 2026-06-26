@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0dw82f1mcn4d"]
+
+[ext_resource type="Texture2D" uid="uid://cwfdehw2nl4dh" path="res://bush.jpg" id="1_i1loo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fsat3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nc1hq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvof4"]
+albedo_color = Color(0, 0.984314, 0, 1)
+albedo_texture = ExtResource("1_i1loo")
+roughness = 0.0
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_fsat3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
+mesh = SubResource("BoxMesh_nc1hq")
+surface_material_override/0 = SubResource("StandardMaterial3D_vvof4")

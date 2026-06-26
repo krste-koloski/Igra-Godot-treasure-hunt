@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0yj617wlejs0"]
+
+[ext_resource type="Texture2D" uid="uid://drn0eca103amr" path="res://png-transparent-brown-wooden-fence-illustration-pool-fence-wood-palisade-aluminum-fencing-wood-fences-texture-angle-shading-thumbnail.png" id="1_k0xxa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjvfb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6fqef"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_irty2"]
+albedo_texture = ExtResource("1_k0xxa")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_wjvfb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
+mesh = SubResource("BoxMesh_6fqef")
+surface_material_override/0 = SubResource("StandardMaterial3D_irty2")

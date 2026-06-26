@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://7q7kfcw0aqud"]
+
+[ext_resource type="Script" path="res://area_3d.gd" id="1_ut4aj"]
+[ext_resource type="PackedScene" uid="uid://d2yhgmxmf46v8" path="res://game_coin.fbx" id="2_4plae"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x3gt1"]
+height = 2.95439
+
+[node name="Node3D" type="Node3D"]
+
+[node name="area 3d" type="Area3D" parent="."]
+collision_layer = 2
+script = ExtResource("1_ut4aj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="area 3d"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0235413, 0, -0.00436425)
+shape = SubResource("CapsuleShape3D_x3gt1")
+
+[node name="game_coin" parent="area 3d/CollisionShape3D" instance=ExtResource("2_4plae")]
+transform = Transform3D(-5.85052e-15, -1.5299e-07, -3.5, -3.062, 1.5299e-07, 0, -1.33844e-07, -3.5, 1.5299e-07, -0.185594, 0, 0.0330215)
+
+[connection signal="area_entered" from="area 3d" to="area 3d" method="_on_area_entered"]
